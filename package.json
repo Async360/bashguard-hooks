@@ -1,0 +1,51 @@
+{
+  "name": "bashguard-hooks",
+  "version": "0.1.0",
+  "description": "Pre-execution guard that screens shell commands proposed by AI coding agents for obfuscated/risky patterns (base64-decode-to-shell, fetch-and-execute, disguised destructive rm, and more) before they run.",
+  "license": "MIT",
+  "author": "Async360",
+  "private": false,
+  "type": "commonjs",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "bin": {
+    "bashguard-hooks": "dist/src/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p . && node -e \"try { require('fs').chmodSync('dist/src/cli.js', 0o755) } catch (e) {}\"",
+    "typecheck": "tsc --noEmit -p .",
+    "pretest": "npm run build",
+    "test": "node --test dist/test/analyze.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "typescript": "^5.5.4"
+  },
+  "keywords": [
+    "security",
+    "ai-agents",
+    "claude-code",
+    "shell",
+    "bash",
+    "cli",
+    "hooks",
+    "defensive-security"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Async360/bashguard-hooks.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Async360/bashguard-hooks/issues"
+  },
+  "homepage": "https://github.com/Async360/bashguard-hooks#readme"
+}
